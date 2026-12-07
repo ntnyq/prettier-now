@@ -139,7 +139,7 @@ function inferLanguageFromHint(value: string) {
 
   const languagePattern =
     /(?:ace\/mode|cm-lang|lang|language|mode|source)[_-]([a-z0-9+#-]+)/i
-  const languageMatch = value.match(languagePattern)
+  const languageMatch = languagePattern.exec(value)
 
   return languageMatch?.[1]
     ? getLanguageIdForToken(languageMatch[1])
